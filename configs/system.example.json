@@ -1,0 +1,120 @@
+{
+  "system": {
+    "mode": "online_real",
+    "description": "System mode: 'offline_test' or 'online_real'"
+  },
+  "paths": {
+    "base_data_dir": "code/data",
+    "_comment": "Data directory paths updated to use layer abbreviations: Layer1MMP, Layer2STD, Layer3SVA, Layer5OAO",
+    "multimodal_perception": {
+      "_note": "Layer1MMP - Multi Modal Perception Layer",
+      "base": "code/data/Layer1MMP",
+      "raw_videos": "code/data/Layer1MMP/raw_videos",
+      "reference_videos": "code/data/Layer1MMP/reference_videos",
+      "extracted_frames": "code/data/Layer1MMP/extracted_frames"
+    },
+    "semantic_diagnosis": {
+      "_note": "Layer2STD - Semantic Task Diagnosis Layer",
+      "base": "code/data/Layer2STD",
+      "task_specs": "code/data/Layer2STD/task_specs",
+      "prompts": "code/data/Layer2STD/prompts",
+      "diagnosis_results": "code/data/Layer2STD/diagnosis_results"
+    },
+    "spatial_vision": {
+      "_note": "Layer3SVA - Spatial Vision Analysis Layer",
+      "base": "code/data/Layer3SVA",
+      "localization_results": "code/data/Layer3SVA/localization_results",
+      "calibration_models": "code/data/Layer3SVA/calibration_models",
+      "prompts": "code/data/Layer3SVA/prompts",
+      "execution_logs": "code/data/Layer3SVA/execution_logs"
+    },
+    "collaborative_guidance": {
+      "_note": "Layer4CGC - Collaborative Guidance Control Layer",
+      "base": "code/data/Layer4CGC",
+      "path_planning_logs": "code/data/Layer4CGC/path_planning_logs",
+      "robot_control_logs": "code/data/Layer4CGC/robot_control_logs"
+    },
+    "online_optimization": {
+      "_note": "Layer5OAO - Online Adaptation Optimization Layer",
+      "base": "code/data/Layer5OAO",
+      "feedback_alignment": "code/data/Layer5OAO/feedback_alignment",
+      "parameter_tuning": "code/data/Layer5OAO/parameter_tuning",
+      "online_adaptation_log": "code/data/Layer5OAO/online_adaptation_log"
+    },
+    "_deprecated_aliases": {
+      "perception": "multimodal_perception",
+      "decision": "semantic_diagnosis",
+      "execution": "spatial_vision",
+      "optimization": "online_optimization"
+    },
+    "logs": {
+      "base": "code/data/00_logs",
+      "runtime_log": "code/data/00_logs",
+      "error_log": "code/data/00_logs",
+      "performance_metrics": "code/data/00_logs"
+    },
+    "configs": {
+      "base": "code/data/00_configs",
+      "system_config": "code/data/00_configs/system.json",
+      "hardware_config": "code/data/00_configs/hardware.json",
+      "parameters_config": "code/data/00_configs/parameters.json"
+    },
+    "test": {
+      "base": "code/data/00_test",
+      "videos": "code/data/00_test/videos",
+      "images": "code/data/00_test/images"
+    }
+  },
+  "llm": {
+    "model": "gpt-4o",
+    "api_key": "",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.7,
+    "max_tokens": 2000,
+    "timeout": 30,
+    "max_retries": 3
+  },
+  "vlm": {
+    "model": "claude-sonnet-4-5-20250929",
+    "api_key": "",
+    "base_url": "https://api.anthropic.com/v1",
+    "temperature": 0.7,
+    "max_tokens": 1000,
+    "timeout": 30,
+    "max_retries": 3
+  },
+  "logging": {
+    "log_dir": "code/data/00_logs",
+    "log_level": "INFO",
+    "max_bytes": 10485760,
+    "backup_count": 5,
+    "performance_metrics_file": "code/data/00_logs/performance_metrics.csv"
+  },
+  "diagnosis": {
+    "mode": "observation",
+    "description": "Diagnosis mode: 'observation' (only diagnose, no intervention) or 'intervention' (force intervention on FAIL)",
+    "force_intervention": false
+  },
+  "online_adaptation": {
+    "enabled": false,
+    "task_threshold": 15,
+    "description": "Trigger parameter adjustment after N tasks (default: 15-20)",
+    "ab_test_runs": 10,
+    "improvement_threshold": 0.05,
+    "description_improvement": "Minimum improvement percentage (5%) to consider parameter adjustment successful"
+  },
+  "timeout": {
+    "default": 30,
+    "llm_call": 30,
+    "vlm_call": 30,
+    "robot_operation": 60,
+    "vision_processing": 10
+  },
+  "retry": {
+    "default_max_retries": 3,
+    "llm_max_retries": 3,
+    "vlm_max_retries": 3,
+    "robot_max_retries": 2,
+    "retry_delay": 1.0
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "decision": {
+    "critical_threshold": 0.8,
+    "major_threshold": 0.6,
+    "score_threshold": 0.75,
+    "weights": {
+      "w_safety": 0.4,
+      "w_spatial": 0.3,
+      "w_operation": 0.3
+    }
+  },
+  "execution": {
+    "vlm_inference_runs": 3,
+    "confidence_threshold": 0.7,
+    "overlap_threshold": 0.8
+  },
+  "perception": {
+    "mediapipe": {
+      "min_detection_confidence": 0.5,
+      "min_tracking_confidence": 0.5
+    }
+  },
+  "vision": {
+    "canny": {
+      "low_threshold": 30,
+      "high_threshold": 100,
+      "auto_threshold": true
+    },
+    "hough_circles": {
+      "dp": 1,
+      "min_dist": 50,
+      "param1": 50,
+      "param2": 30,
+      "min_radius": null,
+      "max_radius": null
+    },
+    "min_area_ratio": 0.03,
+    "max_area_ratio": 0.6,
+    "min_aspect_ratio": 0.6,
+    "max_aspect_ratio": 1.5,
+    "ideal_size_ratio": 0.25
+  }
+}

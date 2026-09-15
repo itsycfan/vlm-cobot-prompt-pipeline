@@ -1,0 +1,109 @@
+{
+  "analysis_metadata": {
+    "analysis_timestamp": "2025-12-18T15:57:06.579642",
+    "data_quality_score": 0.7,
+    "sample_size": 30,
+    "confidence_level": "Medium"
+  },
+  "performance_summary": {
+    "decision_layer": {
+      "overall_accuracy": 0.333,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "average_processing_time_seconds": null
+    },
+    "vision_layer": {
+      "localization_success_rate": 0.2,
+      "average_localization_time_seconds": null,
+      "failure_rate_by_condition": {
+        "part_type": {
+          "black mesh inlet cover": 0.8
+        },
+        "viewpoint": {
+          "unknown": 0.8
+        },
+        "lighting": {
+          "normal": 0.8
+        }
+      }
+    },
+    "execution_layer": {
+      "average_execution_time_seconds": 15.0,
+      "safety_incident_count": 0,
+      "average_joint_current_peak": null
+    }
+  },
+  "recommendations": [
+    {
+      "parameter_name": "DECISION_03_score_threshold",
+      "layer": "decision_layer",
+      "current_value": 70.0,
+      "recommended_value": 75.0,
+      "adjustment_direction": "Increase",
+      "adjustment_magnitude_percent": 7.14,
+      "priority": "High",
+      "reasoning": "Increasing score_threshold may enhance decision accuracy by reducing misclassifications. Current accuracy is only 33.3%, indicating potential threshold misalignment.",
+      "expected_impact": {
+        "metric_name": "overall_accuracy",
+        "current_value": 0.333,
+        "expected_value": 0.5,
+        "improvement_percent": 50.15
+      },
+      "risks": {
+        "risk_level": "Medium",
+        "potential_side_effects": [
+          "Increase in false negatives"
+        ],
+        "mitigation_strategy": "Monitor false negative rate closely and adjust if necessary"
+      },
+      "data_evidence": {
+        "supporting_metrics": [
+          "overall_accuracy",
+          "false_positive_rate"
+        ],
+        "sample_size": 30,
+        "confidence": "Medium"
+      }
+    },
+    {
+      "parameter_name": "VISION_02_confidence_threshold",
+      "layer": "vision_layer",
+      "current_value": 0.7,
+      "recommended_value": 0.6,
+      "adjustment_direction": "Decrease",
+      "adjustment_magnitude_percent": 14.29,
+      "priority": "High",
+      "reasoning": "Lowering confidence_threshold could improve localization success rate from current 20%. High failure rate suggests current setting is too restrictive.",
+      "expected_impact": {
+        "metric_name": "localization_success_rate",
+        "current_value": 0.2,
+        "expected_value": 0.5,
+        "improvement_percent": 150.0
+      },
+      "risks": {
+        "risk_level": "Medium",
+        "potential_side_effects": [
+          "Decrease in precision"
+        ],
+        "mitigation_strategy": "Perform A/B testing to balance precision and success rate"
+      },
+      "data_evidence": {
+        "supporting_metrics": [
+          "localization_success_rate"
+        ],
+        "sample_size": 30,
+        "confidence": "Medium"
+      }
+    }
+  ],
+  "insights": [
+    "The system shows a significant gap in decision accuracy, likely due to inadequate threshold tuning.",
+    "Vision layer struggles with part identification, particularly under current confidence threshold settings.",
+    "Execution layer is stable with consistent performance but lacks detailed joint current metrics for further tuning."
+  ],
+  "next_steps": [
+    "Implement recommended parameter adjustments and monitor changes in decision and vision layer performance.",
+    "Conduct A/B testing for vision layer confidence_threshold to find optimal balance.",
+    "Enhance data collection for execution layer by including joint current peaks to identify further optimization opportunities."
+  ]
+}

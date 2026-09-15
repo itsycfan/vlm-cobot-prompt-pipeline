@@ -1,0 +1,124 @@
+{
+  "robot": {
+    "type": "UR10",
+    "ip_address": "192.168.1.100",
+    "port": 30003,
+    "workspace": {
+      "x_min": -0.5,
+      "x_max": 0.5,
+      "y_min": -0.5,
+      "y_max": 0.5,
+      "z_min": 0.0,
+      "z_max": 0.8
+    },
+    "safety_limits": {
+      "max_velocity": 0.5,
+      "max_acceleration": 0.3,
+      "emergency_stop_enabled": true
+    },
+    "joint_limits": {
+      "joint_4": {
+        "min": -90,
+        "max": 90,
+        "description": "Wrist 1 rotation (degrees)"
+      },
+      "joint_5": {
+        "min": -90,
+        "max": 90,
+        "description": "Wrist 2 pitch (degrees)"
+      },
+      "joint_6": {
+        "min": -45,
+        "max": 45,
+        "description": "Wrist 3 rotation (degrees) - strict limit for wrist guidance"
+      }
+    },
+    "wrist_guidance": {
+      "enabled": true,
+      "max_roll_deg": 30,
+      "max_pitch_deg": 30,
+      "max_yaw_deg": 45,
+      "preferred_pitch_deg": -15,
+      "max_orientation_change_rate_deg_per_waypoint": 5,
+      "description": "Constraints based on human ergonomics (ISO/TS 15066) and wrist natural range of motion"
+    }
+  },
+  "end_effector_camera": {
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "camera_matrix": {
+      "fx": 1000.0,
+      "fy": 1000.0,
+      "cx": 960.0,
+      "cy": 540.0
+    },
+    "distortion_coefficients": {
+      "k1": 0.0,
+      "k2": 0.0,
+      "p1": 0.0,
+      "p2": 0.0,
+      "k3": 0.0
+    }
+  },
+  "workstation_cameras": {
+    "camera_robot": {
+      "type": "mobile",
+      "description": "Mobile camera on robot end effector",
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fps": 30,
+      "calibration_file": "code/data/execution/calibration_models/camera_robot.json"
+    },
+    "camera_infront_right": {
+      "type": "fixed",
+      "description": "Fixed camera in front right position",
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fps": 30,
+      "calibration_file": "code/data/execution/calibration_models/camera_infront_right.json"
+    },
+    "camera_infront_left": {
+      "type": "fixed",
+      "description": "Fixed camera in front left position",
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fps": 30,
+      "calibration_file": "code/data/execution/calibration_models/camera_infront_left.json"
+    },
+    "camera_top_right": {
+      "type": "fixed",
+      "description": "Fixed camera at top right position",
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fps": 30,
+      "calibration_file": "code/data/execution/calibration_models/camera_top_right.json"
+    },
+    "camera_top_left": {
+      "type": "fixed",
+      "description": "Fixed camera at top left position",
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fps": 30,
+      "calibration_file": "code/data/execution/calibration_models/camera_top_left.json"
+    }
+  },
+  "magnetic_guidance": {
+    "magnetic_force": 0.5,
+    "response_delay_ms": 50,
+    "safety_cutoff_force": 2.0,
+    "enabled": true
+  }
+}

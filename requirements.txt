@@ -1,0 +1,5 @@
+opencv-python
+numpy
+scipy
+requests
+ur_rtde

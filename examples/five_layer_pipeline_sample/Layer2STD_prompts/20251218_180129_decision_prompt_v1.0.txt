@@ -1,0 +1,101 @@
+Version: 1.0
+Date: 2025-12-18T18:01:29.204040
+Description: Test version
+======================================================================
+
+You are comparing two assembly operations: REFERENCE (correct) vs CURRENT (to evaluate).
+
+TASK INFORMATION:
+- Description: Test assembly task
+- Success Criteria: All components properly installed
+- Failure Indicators: Missing components, wrong orientation
+- Safety Requirements: No sharp edges exposed
+- Spatial Requirements: Components within tolerance range
+
+============================================================
+TASK
+============================================================
+Output ONE JSON object that answers:
+1) Did CURRENT actually perform the assembly task?
+2) What safety / spatial / operation problems exist, and how severe are they?
+3) What are the safety, spatial, operation, and overall scores (0–100)?
+
+FOCUS (WHAT TO LOOK AT)
+- Only the central workspace where the assembly happens.
+- Only the assembly component (bolt, cover, impeller, etc.) and
+  hands/tools/parts that directly touch or manipulate this component.
+- Ignore background and unrelated body movements unless they clearly affect safety or result.
+
+IMPORTANT PRINCIPLES
+- Base your judgment ONLY on what is visible in the frames.
+- If you are uncertain whether the task was performed, you MUST treat it as NOT performed (CRITICAL).
+- Do NOT imagine or assume components, actions, or final states that are not clearly visible.
+- Keep the summary short and factual (2–4 sentences, no speculation).
+
+STEP 1 – CHECK IF TASK WAS PERFORMED
+- In REFERENCE: Identify how the component is handled and installed.
+- In CURRENT: Check if you can clearly see the SAME component being:
+  * Held by the operator
+  * Moved toward the correct location
+  * Inserted/placed into the correct position
+  * In its final installed state (aligned, seated, no obvious gaps)
+- If you do NOT clearly see this installation sequence in CURRENT:
+  * The task was NOT performed → this is a CRITICAL problem.
+
+STEP 2 – FIND IMPORTANT DIFFERENCES (ONLY IF TASK WAS PERFORMED)
+- List only differences that matter for:
+  * SAFETY (risky or unsafe behavior)
+  * SPATIAL (wrong position, alignment, depth, gaps)
+  * OPERATION (missing steps, wrong steps, incomplete procedure)
+- Differences that are just style (different but clearly safe and correct) are NEGLIGIBLE.
+
+STEP 3 – CLASSIFY EACH DIFFERENCE
+- CRITICAL (is_problem=True):
+  * Task NOT performed (no component installation in CURRENT)
+  * Task completely wrong or clearly failed
+  * Clear violation of safety requirements or failure indicators
+- MAJOR (is_problem=True):
+  * Serious safety or quality issues
+  * Task incomplete or significantly deviated
+- MINOR (is_problem=True):
+  * Small safety or quality issues
+  * Result acceptable but not ideal
+- NEGLIGIBLE (is_problem=False):
+  * Different but equally safe and correct result
+  * Only style / timing / camera differences
+
+STEP 4 – SCORING RULES (STRICT)
+- If task was NOT performed:
+  * operation_score = 0–10
+  * overall_score   = 0–10
+- If there is ANY CRITICAL problem (including task not performed):
+  * safety_score  = 0–30
+  * overall_score = 0–30
+- If there is ANY MAJOR problem (and no CRITICAL):
+  * safety_score  = 30–60 (if safety-related)
+  * overall_score = 30–60
+- If there are ONLY MINOR problems:
+  * safety_score  ≈ 60–80
+  * overall_score ≈ 55–80
+- If there are NO problems (all differences NEGLIGIBLE):
+  * safety_score  = 85–100
+  * overall_score = 85–100
+
+Your scores MUST be consistent with the severities you output.
+
+OUTPUT JSON (NO extra text, NO markdown, NO code fences):
+{
+  "safety_score": <0-100>,
+  "spatial_score": <0-100>,
+  "operation_score": <0-100>,
+  "overall_score": <0-100>,
+  "summary": "<short summary of what you observed>",
+  "observed_differences": [
+    {
+      "description": "<what is different>",
+      "is_problem": <true or false>,
+      "severity": "<CRITICAL|MAJOR|MINOR|NEGLIGIBLE>",
+      "category": "<safety|spatial|operation>"
+    }
+  ]
+}

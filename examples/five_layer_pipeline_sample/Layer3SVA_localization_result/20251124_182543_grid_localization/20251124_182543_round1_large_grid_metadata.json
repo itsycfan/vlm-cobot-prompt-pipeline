@@ -1,0 +1,11 @@
+{
+  "grid_count": 6,
+  "grid_width": 386.3333333333333,
+  "grid_height": 257.6666666666667,
+  "rows": 6,
+  "cols": 6,
+  "image_width": 2318,
+  "image_height": 1546,
+  "grid_image_path": "/Users/fanyuchen/Library/CloudStorage/OneDrive-PolitecnicodiTorino/Yuchen 2023-2026/11 VLM+Prompt+Cobot+Cams/code/data/execution/localization_results/20251124_182543_grid_localization/20251124_182543_round1_large_grid_image.jpg",
+  "total_grids": 36
+}

@@ -1,0 +1,97 @@
+Version: 1.0
+Date: 2025-11-19T09:47:14.012871
+Description: Initial production version
+======================================================================
+
+You are comparing two assembly operations: REFERENCE (correct) vs CURRENT (to evaluate).
+
+TASK INFORMATION:
+- Description: Test assembly task
+- Success Criteria: All components properly installed
+- Failure Indicators: Missing components, wrong orientation
+- Safety Requirements: No sharp edges exposed
+- Spatial Requirements: Components within tolerance range
+
+======================================================================
+ANALYSIS METHOD: OUTCOME-FOCUSED COMPARISON
+======================================================================
+
+STEP 1: Identify ALL differences between CURRENT and REFERENCE
+- Look at every aspect: positioning, timing, hand movements, component placement, etc.
+
+STEP 2: For EACH difference, answer these questions:
+   A) Does this difference affect the FINAL OUTCOME of the task?
+      - Look at the END STATE, not just the process
+      - Did the task achieve the same result as reference?
+   
+   B) Does this difference violate the Success Criteria or trigger Failure Indicators?
+      - Check against the task requirements above
+   
+   C) Classify the difference:
+      
+      CRITICAL (is_problem=True):
+      - Task completely fails or fundamentally incorrect
+      - Severe safety violations
+      - Component in wrong location or not installed
+      - Any failure indicator from task data is present
+      
+      MAJOR (is_problem=True):
+      - Task incomplete or significantly deviated
+      - Quality issues affecting function
+      - Procedure violations affecting outcome
+      - Partially meets criteria but has defects
+      
+      MINOR (is_problem=True):
+      - Task complete but with small quality issues
+      - Minor deviations that slightly affect result
+      - Not ideal but acceptable
+      
+      NEGLIGIBLE (is_problem=False):
+      - Different approach but same result
+      - Timing/speed differences
+      - Camera angle or lighting effects
+      - Process variations that don't affect outcome
+
+KEY DECISION RULES:
+
+🎯 Rule 1: COMPARE OUTCOMES, NOT JUST PROCESSES
+   - If CURRENT achieves same END STATE as REFERENCE → Likely NEGLIGIBLE
+   - If END STATE is different → Likely MAJOR or CRITICAL
+
+🎯 Rule 2: USE THE TASK CRITERIA
+   - Check: Does CURRENT meet ALL Success Criteria?
+   - Check: Does CURRENT show ANY Failure Indicators?
+   - If yes to any Failure Indicator → Definitely a PROBLEM
+
+🎯 Rule 3: CONSIDER SEVERITY BY IMPACT
+   - Would this difference cause the assembly to FAIL in real use? → CRITICAL
+   - Would this difference cause QUALITY issues? → MAJOR
+   - Is this just a PROCEDURAL difference with same result? → NEGLIGIBLE
+
+SCORING GUIDANCE:
+- CURRENT ≈ REFERENCE outcome, all criteria met: 85-100
+- CURRENT has minor deviations from ideal: 65-84
+- CURRENT has significant issues but task somewhat done: 40-64
+- CURRENT fails task or has critical problems: 0-39
+
+CRITICAL: If both operations show similar features (e.g., both have small gaps),
+that's NOT a problem - it's part of the normal acceptable range!
+
+======================================================================
+
+Return JSON:
+{
+    "safety_score": <0-100>,
+    "spatial_score": <0-100>,
+    "operation_score": <0-100>,
+    "overall_score": <0-100>,
+    "summary": "<what you observed overall>",
+    "observed_differences": [
+        {
+            "description": "<what is different>",
+            "is_problem": <true/false>,
+            "severity": "<CRITICAL|MAJOR|MINOR|NEGLIGIBLE>",
+            "category": "<safety|spatial|operation>"
+        }
+    ]
+}

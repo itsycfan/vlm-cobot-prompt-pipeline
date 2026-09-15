@@ -1,0 +1,74 @@
+[
+  {
+    "K": 10,
+    "num_runs": 1,
+    "avg_latency": 70.36824798583984,
+    "std_latency": 0.0,
+    "avg_input_tokens": 15974.0,
+    "std_input_tokens": 0.0,
+    "avg_output_tokens": 119.0,
+    "std_output_tokens": 0.0,
+    "avg_total_tokens": 16093.0,
+    "std_total_tokens": 0.0,
+    "avg_cost": 0.08165499999999999,
+    "std_cost": 0.0,
+    "accuracy": 1.0,
+    "raw_latencies": [
+      70.36824798583984
+    ],
+    "raw_costs": [
+      0.08165499999999999
+    ],
+    "raw_input_tokens": [
+      15974
+    ]
+  },
+  {
+    "K": 30,
+    "num_runs": 1,
+    "avg_latency": 50.662474155426025,
+    "std_latency": 0.0,
+    "avg_input_tokens": 31274.0,
+    "std_input_tokens": 0.0,
+    "avg_output_tokens": 121.0,
+    "std_output_tokens": 0.0,
+    "avg_total_tokens": 31395.0,
+    "std_total_tokens": 0.0,
+    "avg_cost": 0.15818500000000002,
+    "std_cost": 0.0,
+    "accuracy": 1.0,
+    "raw_latencies": [
+      50.662474155426025
+    ],
+    "raw_costs": [
+      0.15818500000000002
+    ],
+    "raw_input_tokens": [
+      31274
+    ]
+  },
+  {
+    "K": 60,
+    "num_runs": 1,
+    "avg_latency": 138.3861210346222,
+    "std_latency": 0.0,
+    "avg_input_tokens": 54224.0,
+    "std_input_tokens": 0.0,
+    "avg_output_tokens": 169.0,
+    "std_output_tokens": 0.0,
+    "avg_total_tokens": 54393.0,
+    "std_total_tokens": 0.0,
+    "avg_cost": 0.27365500000000004,
+    "std_cost": 0.0,
+    "accuracy": 0.0,
+    "raw_latencies": [
+      138.3861210346222
+    ],
+    "raw_costs": [
+      0.27365500000000004
+    ],
+    "raw_input_tokens": [
+      54224
+    ]
+  }
+]

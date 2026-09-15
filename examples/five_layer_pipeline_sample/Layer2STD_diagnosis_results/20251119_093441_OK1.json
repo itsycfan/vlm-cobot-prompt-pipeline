@@ -1,0 +1,39 @@
+{
+  "video_name": "OK1",
+  "timestamp": "2025-11-19T09:34:41.367838",
+  "scores": {
+    "safety": 95.0,
+    "spatial": 100.0,
+    "operation": 100.0,
+    "overall": 98.0
+  },
+  "differences": {
+    "total": 4,
+    "critical": [],
+    "major": [],
+    "minor": [],
+    "negligible": [
+      {
+        "description": "In Current-1, the operator uses a screwdriver or tool in the left hand during initial approach, which is not present in the corresponding Reference frame. However, this tool is quickly set aside and does not interfere with the bolt insertion process.",
+        "category": "operation"
+      },
+      {
+        "description": "The timing and speed of hand movements differ slightly between CURRENT and REFERENCE sequences. CURRENT shows 8 frames versus 6 in REFERENCE, indicating a slightly different pace, but the final outcome is identical.",
+        "category": "operation"
+      },
+      {
+        "description": "Minor variations in hand positioning angles during the bolt pickup and approach phases (Current-2 through Current-4), but the bolt is handled safely and correctly throughout.",
+        "category": "operation"
+      },
+      {
+        "description": "The final frames (Current-6 through Current-8) show the operator's hands in slightly different positions compared to Reference frames, but the bolt is successfully inserted and the task is complete in both cases.",
+        "category": "spatial"
+      }
+    ]
+  },
+  "decision": {
+    "result": "PASS",
+    "reason": "Score: 98, Critical: 0, Major: 0"
+  },
+  "summary": "The CURRENT operation successfully completes the task of inserting one bolt into the stator housing hole. The operation follows a nearly identical sequence to the REFERENCE, with the operator picking up the bolt, aligning it with the housing hole, and inserting it properly. All success criteria are met: the bolt is correctly positioned, properly aligned, and fully inserted. Safety requirements are satisfied with no impact events, no hand injury risks, and no excessive force applied. The only observable difference is a minor variation in hand positioning and movement speed during the initial approach, which does not affect the final outcome or quality of the assembly."
+}

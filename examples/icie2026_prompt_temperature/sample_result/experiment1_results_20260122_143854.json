@@ -1,0 +1,50 @@
+[
+  {
+    "case": "10frames_correct1",
+    "K": 10,
+    "run_number": 1,
+    "num_reference_frames": 10,
+    "num_test_frames": 10,
+    "expected_label": "CORRECT",
+    "latency": 70.36824798583984,
+    "input_tokens": 15974,
+    "output_tokens": 119,
+    "total_tokens": 16093,
+    "cost": 0.08165499999999999,
+    "predicted": "CORRECT",
+    "accuracy": 1.0,
+    "response": "- **Assembly Status:** CORRECT\n- **Confidence:** High\n- **Key Observations:** The TEST sequence shows a coherent assembly process from start to finish. The initial positioning, alignment, and installation steps are clearly visible. The final keyframe indicates that the draft seal is properly installed and correctly positioned.\n- **Issues Found:** None\n- **Reasoning:** The TEST sequence follows a logical progression similar to the REFERENCE sequence. All critical assembly steps are present, and the final result matches the expected outcome. The parts are correctly oriented and securely attached, indicating a successful assembly process."
+  },
+  {
+    "case": "30frames_correct1",
+    "K": 30,
+    "run_number": 1,
+    "num_reference_frames": 10,
+    "num_test_frames": 30,
+    "expected_label": "CORRECT",
+    "latency": 50.662474155426025,
+    "input_tokens": 31274,
+    "output_tokens": 121,
+    "total_tokens": 31395,
+    "cost": 0.15818500000000002,
+    "predicted": "CORRECT",
+    "accuracy": 1.0,
+    "response": "- **Assembly Status:** CORRECT\n- **Confidence:** High\n- **Key Observations:** The TEST sequence shows a coherent assembly process from start to finish. The draft seal is properly installed and correctly positioned in the final keyframes. The sequence includes all critical steps: initial positioning, alignment, and installation.\n- **Issues Found:** None\n- **Reasoning:** The TEST sequence demonstrates a logical and complete progression of the assembly task. The final result matches the REFERENCE standard, with parts correctly oriented and securely attached. The process completeness and coherence are evident, ensuring the assembly was executed correctly."
+  },
+  {
+    "case": "60frames",
+    "K": 60,
+    "run_number": 1,
+    "num_reference_frames": 10,
+    "num_test_frames": 60,
+    "expected_label": "CORRECT",
+    "latency": 138.3861210346222,
+    "input_tokens": 54224,
+    "output_tokens": 169,
+    "total_tokens": 54393,
+    "cost": 0.27365500000000004,
+    "predicted": "INCORRECT",
+    "accuracy": 0.0,
+    "response": "- **Assembly Status:** INCORRECT\n- **Confidence:** High\n- **Key Observations:** In the TEST sequence, the draft seal is not properly installed in the final keyframes. The fan component is not attached to the motor, as seen in the final frames where it remains on the table.\n- **Issues Found:** The draft seal (fan component) is not installed on the motor shaft in the final state. This indicates a failure to complete the assembly process.\n- **Reasoning:** The TEST sequence does not show the complete assembly process as seen in the REFERENCE. The critical step of attaching the fan to the motor is missing, leading to an incomplete assembly. The final result does not match the REFERENCE, where the fan is securely attached. The process lacks coherence as it does not progress to the final installation step."
+  }
+]

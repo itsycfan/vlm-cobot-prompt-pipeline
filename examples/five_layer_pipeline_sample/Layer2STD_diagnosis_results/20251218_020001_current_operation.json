@@ -1,0 +1,53 @@
+{
+  "video_name": "current_operation",
+  "timestamp": "2025-12-18T02:00:01.047587",
+  "scores": {
+    "safety": 100.0,
+    "spatial": 100.0,
+    "operation": 100.0,
+    "overall": 100.0
+  },
+  "differences": {
+    "total": 4,
+    "critical": [],
+    "major": [],
+    "minor": [],
+    "negligible": [
+      {
+        "description": "Slight variations in hand positioning and grip during the cover attachment process - CURRENT shows slightly different finger placement on the cover edges compared to REFERENCE",
+        "category": "operation",
+        "severity": "NEGLIGIBLE"
+      },
+      {
+        "description": "Minor timing differences in the sequence - CURRENT takes slightly different durations for certain steps, but follows the same overall progression",
+        "category": "operation",
+        "severity": "NEGLIGIBLE"
+      },
+      {
+        "description": "Camera angle and lighting variations between the two sequences create slightly different visual perspectives, but the actual assembly actions and outcomes are equivalent",
+        "category": "operation",
+        "severity": "NEGLIGIBLE"
+      },
+      {
+        "description": "The final outcome in both REFERENCE and CURRENT shows the cover properly seated flush against the housing with no visible gaps, achieving identical end states",
+        "category": "spatial",
+        "severity": "NEGLIGIBLE"
+      }
+    ]
+  },
+  "decision": {
+    "result": "PASS",
+    "reason": "Score: 100, Critical: 0, Major: 0"
+  },
+  "summary": "The CURRENT operation successfully completes the task of mounting the black mesh inlet cover onto the impeller end of the pump housing. The operation follows the same sequence as the REFERENCE: starting with the motor without the cover, attaching the cover to the rear housing, and completing with the cover fully seated. The final outcome in both operations shows the cover properly installed, flush against the housing without visible gaps, and stable when handled. All success criteria are met: the cover is seated flush, shows no movement when pressure is applied, and there are no visible gaps, cracks, or damage. Safety requirements are maintained throughout with proper hand positioning away from potential pinch points.",
+  "data_sources": {
+    "current_frames_path": "/Users/fanyuchen/Library/CloudStorage/OneDrive-PolitecnicodiTorino/Yuchen 2023-2026/11 VLM+Prompt+Cobot+Cams/code/data/Layer1MMP/extracted_frames/20251209_192858_stereo_frames",
+    "reference_frames_path": "/Users/fanyuchen/Library/CloudStorage/OneDrive-PolitecnicodiTorino/Yuchen 2023-2026/11 VLM+Prompt+Cobot+Cams/code/data/Layer2STD/reference_frames/Engine_5",
+    "task_data": {
+      "case": "Engine",
+      "task_num": 5,
+      "instruction_text": "Mount the black mesh inlet cover onto the impeller end of the pump housing."
+    }
+  },
+  "prompt": "You are comparing two assembly operations: REFERENCE (correct) vs CURRENT (to evaluate).\n\nTASK INFORMATION:\n- Description: Mount the black mesh inlet cover onto the impeller end of the pump housing.\n- Success Criteria: Cover seated flush against housing without gaps. Cover does not move when pressure applied.\n- Failure Indicators: Cover not fully seated or tilted. Visible gaps between cover and housing. Cracked plastic or stripped screw holes\n- Safety Requirements: No hand injury: Fingers must stay clear of screw driver path and rotating screw positions. Avoid cracking the plastic cover or stripping screw threads.\n- Spatial Requirements: Alignment: Cover centered on housing with equal gaps on all sides. Flatness: Cover surface must sit flush and parallel to housing face\n\n======================================================================\nANALYSIS METHOD: OUTCOME-FOCUSED COMPARISON\n======================================================================\n\nSTEP 1: Identify ALL differences between CURRENT and REFERENCE\n- Look at every aspect: positioning, timing, hand movements, component placement, etc.\n\nSTEP 2: For EACH difference, answer these questions:\n   A) Does this difference affect the FINAL OUTCOME of the task?\n      - Look at the END STATE, not just the process\n      - Did the task achieve the same result as reference?\n   \n   B) Does this difference violate the Success Criteria or trigger Failure Indicators?\n      - Check against the task requirements above\n   \n   C) Classify the difference:\n      \n      CRITICAL (is_problem=True):\n      - Task completely fails or fundamentally incorrect\n      - Severe safety violations\n      - Component in wrong location or not installed\n      - Any failure indicator from task data is present\n      \n      MAJOR (is_problem=True):\n      - Task incomplete or significantly deviated\n      - Quality issues affecting function\n      - Procedure violations affecting outcome\n      - Partially meets criteria but has defects\n      \n      MINOR (is_problem=True):\n      - Task complete but with small quality issues\n      - Minor deviations that slightly affect result\n      - Not ideal but acceptable\n      \n      NEGLIGIBLE (is_problem=False):\n      - Different approach but same result\n      - Timing/speed differences\n      - Camera angle or lighting effects\n      - Process variations that don't affect outcome\n\nKEY DECISION RULES:\n\n🎯 Rule 1: COMPARE OUTCOMES, NOT JUST PROCESSES\n   - If CURRENT achieves same END STATE as REFERENCE → Likely NEGLIGIBLE\n   - If END STATE is different → Likely MAJOR or CRITICAL\n\n🎯 Rule 2: USE THE TASK CRITERIA\n   - Check: Does CURRENT meet ALL Success Criteria?\n   - Check: Does CURRENT show ANY Failure Indicators?\n   - If yes to any Failure Indicator → Definitely a PROBLEM\n\n🎯 Rule 3: CONSIDER SEVERITY BY IMPACT\n   - Would this difference cause the assembly to FAIL in real use? → CRITICAL\n   - Would this difference cause QUALITY issues? → MAJOR\n   - Is this just a PROCEDURAL difference with same result? → NEGLIGIBLE\n\nSCORING GUIDANCE:\n- CURRENT ≈ REFERENCE outcome, all criteria met: 85-100\n- CURRENT has minor deviations from ideal: 65-84\n- CURRENT has significant issues but task somewhat done: 40-64\n- CURRENT fails task or has critical problems: 0-39\n\nCRITICAL: If both operations show similar features (e.g., both have small gaps),\nthat's NOT a problem - it's part of the normal acceptable range!\n\n======================================================================\n\nReturn JSON:\n{\n    \"safety_score\": <0-100>,\n    \"spatial_score\": <0-100>,\n    \"operation_score\": <0-100>,\n    \"overall_score\": <0-100>,\n    \"summary\": \"<what you observed overall>\",\n    \"observed_differences\": [\n        {\n            \"description\": \"<what is different>\",\n            \"is_problem\": <true/false>,\n            \"severity\": \"<CRITICAL|MAJOR|MINOR|NEGLIGIBLE>\",\n            \"category\": \"<safety|spatial|operation>\"\n        }\n    ]\n}\n"
+}

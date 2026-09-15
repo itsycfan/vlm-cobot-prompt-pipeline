@@ -1,0 +1,205 @@
+{
+  "version": "1.0",
+  "description": "Layer5OAO Optimization Parameters - Complete parameter configuration for Decision, Vision, and Execution layers",
+  "last_updated": "2025-12-18T00:00:00Z",
+  "optimization_metadata": {
+    "total_optimization_cycles": 4,
+    "last_optimization_timestamp": "2025-12-18T19:07:36.751689",
+    "optimization_cycle_threshold": 10
+  },
+  "decision_layer": {
+    "description": "Decision Layer Parameters - Semantic diagnosis using LLM-based frame comparison",
+    "parameters": {
+      "DECISION_01_critical_threshold": {
+        "parameter_name": "critical_threshold",
+        "description": "Number of CRITICAL problems to trigger FAIL",
+        "current_default": 1,
+        "type": "integer",
+        "unit": "count",
+        "valid_range": {
+          "min": 0,
+          "max": 10
+        },
+        "impact_of_change": {
+          "increase": "More lenient (requires more critical problems to fail)",
+          "decrease": "More strict (fails with fewer critical problems)"
+        },
+        "relevant_metrics": [
+          "false_positive_rate",
+          "false_negative_rate",
+          "critical_problem_distribution"
+        ]
+      },
+      "DECISION_03_score_threshold": {
+        "parameter_name": "score_threshold",
+        "description": "Minimum overall_score to PASS",
+        "current_default": 70.0,
+        "type": "float",
+        "unit": "score",
+        "valid_range": {
+          "min": 0.0,
+          "max": 100.0
+        },
+        "impact_of_change": {
+          "increase": "More strict (higher score required to pass)",
+          "decrease": "More lenient (lower score can pass)"
+        },
+        "relevant_metrics": [
+          "false_positive_rate",
+          "false_negative_rate",
+          "score_distribution"
+        ]
+      },
+      "DECISION_05_w_spatial": {
+        "parameter_name": "w_spatial",
+        "description": "Weight for spatial dimension in overall score",
+        "current_default": 0.3,
+        "type": "float",
+        "unit": "weight",
+        "valid_range": {
+          "min": 0.0,
+          "max": 1.0
+        },
+        "impact_of_change": {
+          "increase": "Emphasize spatial issues more in overall score",
+          "decrease": "Reduce spatial emphasis in overall score"
+        },
+        "relevant_metrics": [
+          "spatial_dimension_error_rate",
+          "dimension_contribution_analysis"
+        ]
+      },
+      "DECISION_07_key_frames": {
+        "parameter_name": "key_frames",
+        "description": "Number of key frames from current operation video",
+        "current_default": 8,
+        "type": "integer",
+        "unit": "count",
+        "valid_range": {
+          "min": 1,
+          "max": 30
+        },
+        "impact_of_change": {
+          "increase": "More comprehensive analysis (more frames considered)",
+          "decrease": "Faster processing (fewer frames analyzed)"
+        },
+        "relevant_metrics": [
+          "frame_coverage_analysis",
+          "missed_critical_moments"
+        ]
+      },
+      "DECISION_09_reference_video_name": {
+        "parameter_name": "reference_video_name",
+        "description": "Name of reference video for comparison",
+        "current_default": "OK1",
+        "type": "string",
+        "unit": "name",
+        "valid_range": {
+          "values": [
+            "OK1",
+            "OK2",
+            "OK3",
+            "custom"
+          ]
+        },
+        "impact_of_change": {
+          "change": "Switch reference based on task/operator"
+        },
+        "relevant_metrics": [
+          "reference_video_quality",
+          "task_operator_matching"
+        ]
+      }
+    }
+  },
+  "vision_layer": {
+    "description": "Vision Layer Parameters - VLM-based coarse localization for target component identification",
+    "parameters": {
+      "VISIO_02_confidence_threshold": {
+        "parameter_name": "confidence_threshold",
+        "description": "Minimum confidence for grid cell selection",
+        "current_default": 0.7,
+        "type": "float",
+        "unit": "probability",
+        "valid_range": {
+          "min": 0.0,
+          "max": 1.0
+        },
+        "impact_of_change": {
+          "increase": "More strict (higher confidence required)",
+          "decrease": "More lenient (lower confidence accepted)"
+        },
+        "relevant_metrics": [
+          "localization_success_rate",
+          "false_positive_localization",
+          "confidence_distribution"
+        ]
+      },
+      "VISIO_04_large_grid_count": {
+        "parameter_name": "large_grid_count",
+        "description": "Grid divisions per dimension for first-round localization",
+        "current_default": 6,
+        "type": "integer",
+        "unit": "count per dimension",
+        "valid_range": {
+          "min": 3,
+          "max": 12
+        },
+        "impact_of_change": {
+          "increase": "Finer resolution (more grid cells, more precise)",
+          "decrease": "Coarser resolution (fewer grid cells, faster)"
+        },
+        "relevant_metrics": [
+          "localization_precision",
+          "vlm_success_rate",
+          "grid_coverage_analysis"
+        ]
+      },
+      "VISIO_06_vlm_temperature": {
+        "parameter_name": "vlm_temperature",
+        "description": "Temperature parameter for Claude VLM",
+        "current_default": 0.1,
+        "type": "float",
+        "unit": "temperature",
+        "valid_range": {
+          "min": 0.0,
+          "max": 1.0
+        },
+        "impact_of_change": {
+          "increase": "More diverse outputs (less deterministic)",
+          "decrease": "More deterministic outputs"
+        },
+        "relevant_metrics": [
+          "vlm_output_consistency",
+          "localization_success_rate"
+        ]
+      }
+    }
+  },
+  "execution_layer": {
+    "description": "Execution Layer Parameters - Robot motion control parameters (MoveJ path planning and execution)",
+    "parameters": {
+      "EXECUTION_01_default_joint_acc_rad_s2": {
+        "parameter_name": "default_joint_acc_rad_s2",
+        "description": "Default joint acceleration for MoveJ",
+        "current_default": 0.5,
+        "type": "float",
+        "unit": "rad/s²",
+        "valid_range": {
+          "min": 0.1,
+          "max": 2.0
+        },
+        "impact_of_change": {
+          "increase": "Faster acceleration (quicker movements)",
+          "decrease": "Slower acceleration (smoother movements)"
+        },
+        "relevant_metrics": [
+          "execution_time",
+          "joint_current_peaks",
+          "protective_stop_count",
+          "subjective_comfort_rating"
+        ]
+      }
+    }
+  }
+}
