@@ -270,9 +270,52 @@ class Layer3SVACore:
         
         return None
     
+    # Resolution of the images on which the operational points were taught
+    # (Logitech C270 capture, 1280 x 960). Used when a record does not state
+    # its own image size and its calibration image cannot be read.
+    DEFAULT_CALIBRATION_IMAGE_SIZE = (1280, 960)
+
+    @staticmethod
+    def _read_image_size(path: Union[str, Path]) -> Optional[tuple]:
+        """Return (width, height) of an image file, or None if it cannot be read."""
+        try:
+            import cv2
+            img = cv2.imread(str(path))
+            if img is None:
+                return None
+            h, w = img.shape[:2]
+            return (int(w), int(h))
+        except Exception:
+            return None
+
+    def _calibration_image_size(self, record: Dict[str, Any], camera_side: str) -> tuple:
+        """Image size (width, height) on which the record's pixel coordinates were taught."""
+        size = record.get('image_size')
+        if isinstance(size, (list, tuple)) and len(size) == 2:
+            return (int(size[0]), int(size[1]))
+        rel = (record.get('image_files') or {}).get(f'original_{camera_side}')
+        if rel:
+            for base in (self.key_points_records_file.parent,
+                         self.key_points_records_file.parent / 'key_point_records'):
+                size = self._read_image_size(base / rel)
+                if size:
+                    return size
+        return self.DEFAULT_CALIBRATION_IMAGE_SIZE
+
     def pixel_to_3d_coordinate(self, pixel_x: int, pixel_y: int, image_path: Union[str, Path], 
                                camera_side: str = 'left', frame_index: Optional[int] = None) -> Optional[Dict[str, Any]]:
-        """Convert pixel coordinates to 3D spatial coordinates by finding closest match in key_points_records."""
+        """Convert pixel coordinates to 3D spatial coordinates by finding closest match in key_points_records.
+
+        The localisation pixel refers to the image that was localised (image_path),
+        whereas the calibrated pixels refer to the images on which the operational
+        points were taught. Before the nearest-neighbour search, the localisation
+        pixel is rescaled to the calibration image size, so that both are compared
+        in the same pixel frame. (Earlier versions compared them directly; with
+        768 x 576 localisation frames and 1280 x 960 calibration images this
+        biased the search whenever a camera had more than one calibrated entry.)
+        The search is restricted to the active camera; no maximum matching
+        distance is applied, and the distance (in calibration pixels) is returned.
+        """
         self.load_key_points_records()
         
         if not self.key_points_records:
@@ -287,23 +330,33 @@ class Layer3SVACore:
         try:
             best_match = None
             min_distance = float('inf')
+            query_size = self._read_image_size(image_path) if image_path else None
             
-            # Find closest matching pixel coordinate
+            # Find closest matching pixel coordinate (in the calibration pixel frame)
             for record in self.key_points_records:
                 camera_pixels = record.get('pixel_coordinates', {}).get(camera_side_lower)
                 if not isinstance(camera_pixels, list) or len(camera_pixels) == 0:
                     continue
+                
+                calib_w, calib_h = self._calibration_image_size(record, camera_side_lower)
+                if query_size:
+                    sx, sy = calib_w / query_size[0], calib_h / query_size[1]
+                else:
+                    sx = sy = 1.0
+                    print("Warning: localised image size unknown; pixel not rescaled")
+                qx, qy = pixel_x * sx, pixel_y * sy
                 
                 for pixel_pair in camera_pixels:
                     if not isinstance(pixel_pair, list) or len(pixel_pair) < 2:
                         continue
                     
                     record_x, record_y = int(pixel_pair[0]), int(pixel_pair[1])
-                    distance = np.sqrt((pixel_x - record_x)**2 + (pixel_y - record_y)**2)
+                    distance = np.sqrt((qx - record_x)**2 + (qy - record_y)**2)
                     
                     if distance < min_distance:
                         min_distance = distance
-                        best_match = {'record': record, 'pixel_x': record_x, 'pixel_y': record_y, 'distance': distance}
+                        best_match = {'record': record, 'pixel_x': record_x, 'pixel_y': record_y, 'distance': distance,
+                                      'query_scaled': (float(qx), float(qy)), 'scale': (float(sx), float(sy))}
             
             if best_match is None:
                 print(f"Error: No matching pixel coordinates found for camera_side={camera_side}")
@@ -327,6 +380,9 @@ class Layer3SVACore:
                 'matched_pixel_x': best_match['pixel_x'],
                 'matched_pixel_y': best_match['pixel_y'],
                 'distance': float(best_match['distance']),
+                'pixel_scaled_x': best_match['query_scaled'][0],
+                'pixel_scaled_y': best_match['query_scaled'][1],
+                'pixel_scale': best_match['scale'],
                 'point_name': best_match['record'].get('point_name', 'unknown'),
                 'timestamp': best_match['record'].get('timestamp', 'unknown')
             }

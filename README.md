@@ -4,9 +4,10 @@ A five-layer, VLM-and-LLM-driven perception-diagnosis-guidance pipeline for
 collaborative-robot (cobot) assembly assistance. Multi-view cameras capture
 an operator's work; a vision-language model (VLM) compares the current
 operation against a reference operation, localizes the relevant workspace
-region, and drives a UR10 cobot through a safe, ergonomics-aware guidance
-motion — with an online optimization loop that adapts prompts and
-parameters from operator feedback over time.
+region, maps it to a pre-calibrated (taught) robot pose, and moves a UR10
+cobot there along a pre-checked joint-space path, where the operator
+continues under hand guidance. A periodic, expert-supervised refinement loop
+turns annotated logs into parameter recommendations for expert review.
 
 This repository is the code companion to ongoing PhD research on
 prompt-engineered VLM guidance for human-robot collaborative manufacturing,
@@ -23,9 +24,9 @@ calibration/setup tooling under `src/offline/`:
 |---|---|---|
 | **Layer 1 — MMP** | Multimodal Perception | Multi-view video capture and frame extraction from cameras or recorded video. |
 | **Layer 2 — STD** | Semantic Task Diagnosis | Uses a VLM to compare current vs. reference operation frames, scores differences (safety / spatial / operation), and issues a PASS/FAIL decision. |
-| **Layer 3 — SVA** | Spatial Vision Analysis | Grid-based VLM localization and stereo geometry to resolve 2D VLM output into 3D camera/robot coordinates. |
-| **Layer 4 — CGC** | Collaborative Guidance Control | Joint-space (MoveJ) path planning and UR10 control, constrained by ergonomic and ISO/TS 15066 safety limits. |
-| **Layer 5 — OAO** | Online Adaptation Optimization | Monitors operator feedback and periodically triggers LLM-based prompt/parameter tuning. |
+| **Layer 3 — SVA** | Spatial Vision Analysis | VLM frame selection and two-stage grid localization (6×6, then 3×3), followed by a nearest-neighbour lookup that maps the localized pixel to the taught robot pose of the closest calibrated operational point (no stereo reconstruction). |
+| **Layer 4 — CGC** | Collaborative Guidance Control | Three-waypoint joint-space (movej) path through a prepare pose, checked against joint-position and velocity limits before execution and confirmed by the operator. |
+| **Layer 5 — OAO** | Periodic configuration refinement | After a set number of expert-annotated tasks (10 in the experiments), an LLM analyses annotations and logs and proposes parameter changes; nothing is applied without expert authorisation. |
 
 Shared infrastructure (config loading, logging, LLM/VLM client, GUI) lives
 under `src/online/infra_*.py` and `src/online/main_system/`.
@@ -109,6 +110,43 @@ under `src/online/`), or as the integrated system via
   prompt templates, task specs, optimization parameters), to illustrate the
   data formats each layer produces and consumes. Full run logs are not
   included here as they are large, regenerable runtime artifacts.
+
+## Dispatch list (shared cobot)
+
+`src/online/main_system/Layer2STD_dispatch.py` implements the compliance-based
+dispatch rule for one cobot shared by several workstations. Each request
+carries the safety, spatial and operation scores of its diagnosis; the
+compliance index is C = 0.4·safety + 0.3·spatial + 0.3·operation (default
+weights). The request with the lowest C is served first, ties follow arrival
+order, a workstation holds at most one pending request (a new diagnosis
+updates it), and a request is dropped if localisation fails.
+
+`tests/test_dispatch.py` checks six scenarios without robot motion
+(different indices, tie, safety weighting, cobot occupied, update of a
+pending request, failed localisation):
+
+```bash
+python tests/test_dispatch.py
+```
+
+## Notes on the reported experiments
+
+- **Inference settings.** Diagnosis runs at temperature 0 in
+  `main_system` (the model-selection comparison of October 2025 used 0.1 for
+  both models). Frame selection uses temperature 0.7 with up to 4000 output
+  tokens. Localisation reads `vlm.temperature` and `vlm.max_tokens` from
+  `configs/system.json` (0.7 and 1000 in the experiments); the defaults in the
+  code (0.1 / 4096) apply only when the configuration is missing. GPT-4o is a
+  fallback for frame selection and localisation (0.7, 2000 tokens).
+- **Lookup resolution (fixed 2026-12-03).** Operational points were taught
+  on 1280 × 960 images, while localisation runs on 768 × 576 frames.
+  `Layer3SVACore.pixel_to_3d_coordinate` now rescales the localised pixel to
+  the calibration image size before the nearest-neighbour search; earlier
+  versions compared the two directly. The search is restricted to the
+  active camera and applies no maximum distance; the returned distance is in
+  calibration pixels.
+- **Data.** Full experimental logs are archived outside this repository
+  and are available from the authors on request.
 
 ## Safety note
 

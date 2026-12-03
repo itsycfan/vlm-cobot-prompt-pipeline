@@ -1,0 +1,78 @@
+[
+ {
+  "scenario": "S1 different C_i",
+  "expected": [
+   "WS2",
+   "WS1"
+  ],
+  "observed": [
+   "WS2",
+   "WS1"
+  ],
+  "pass": true,
+  "note": "C(WS1)=73.0, C(WS2)=52.0"
+ },
+ {
+  "scenario": "S2 tie on C_i",
+  "expected": [
+   "WS1",
+   "WS2"
+  ],
+  "observed": [
+   "WS1",
+   "WS2"
+  ],
+  "pass": true,
+  "note": "C=60.0 for both; arrival order"
+ },
+ {
+  "scenario": "S3 safety weighting",
+  "expected": "WS2",
+  "observed": "WS2",
+  "pass": true,
+  "note": "C(WS1)=58.0, C(WS2)=56.0"
+ },
+ {
+  "scenario": "S4 cobot occupied",
+  "expected": [
+   "WS1",
+   null,
+   "WS2"
+  ],
+  "observed": [
+   "WS1",
+   null,
+   "WS2"
+  ],
+  "pass": true,
+  "note": "WS2 retained while WS1 is served"
+ },
+ {
+  "scenario": "S5 update pending request",
+  "expected": [
+   2,
+   "WS1",
+   1
+  ],
+  "observed": [
+   2,
+   "WS1",
+   1
+  ],
+  "pass": true,
+  "note": "one pending request per workstation; C(WS1) 70.0 -> 30.0"
+ },
+ {
+  "scenario": "S6 failed localisation",
+  "expected": [
+   "dropped",
+   "WS2"
+  ],
+  "observed": [
+   "dropped",
+   "WS2"
+  ],
+  "pass": true,
+  "note": "WS1 dropped, WS2 served next"
+ }
+]
